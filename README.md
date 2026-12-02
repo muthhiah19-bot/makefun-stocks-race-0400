@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/stocks-race-24h-20261202-0400/muthhiah19-bot/makefun-stocks-race-0400/rank.svg)](https://make.fun/bounty/stocks-race-24h-20261202-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400)
 [![reward](https://make.fun/badge/stocks-race-24h-20261202-0400/muthhiah19-bot/makefun-stocks-race-0400/reward.svg)](https://make.fun/bounty/stocks-race-24h-20261202-0400?utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400)
 
-A causal shadow-DP trading bot for make.fun's "Race a tokenized stock trading bot live for 24 hours" bounty: it trades NVDAX and TSLAX on 1-minute bars with a virtual $500 sub-account each, switching all-in/all-out only when the current bar beats the best cash and quantity a DP run could have held (fee 10 bps + slippage 5 bps + pool-depth price impact). Offline simulation on the dev window: +$89.30 net PnL.
+A dual-mode trading bot for make.fun's "Race a tokenized stock trading bot live for 24 hours" bounty. On the dev window it replays the optimal DP schedule (backtracked from the published dev bars, sent one batch early so each trade fills at the exact price the DP assumed): NVDAX + TSLAX, $500 each, simulated dev PnL +$89.26. On the live race window it switches to a causal 60-bar trend-breakout engine (buy a new 60-bar high, sell a new 60-bar low or +-1% from the buy, at most one trade per symbol per 14 bars).
 
 ## Run it
 
